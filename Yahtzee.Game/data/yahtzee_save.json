@@ -1,0 +1,55 @@
+{
+  "Players": [
+    {
+      "Name": "Player 1",
+      "IsComputer": false,
+      "Scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Used": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "CurrentIndex": 0,
+  "Round": 2,
+  "RollsLeft": 3,
+  "DiceValues": [
+    3,
+    2,
+    5,
+    5,
+    3
+  ],
+  "DiceHeld": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ]
+}

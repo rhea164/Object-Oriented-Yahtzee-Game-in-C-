@@ -1,0 +1,134 @@
+<Window xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  x:Class="Yahtzee.UI.MainWindow"
+  Title="Yahtzee" Width="1000" Height="650">
+
+  <DockPanel>
+    <!-- MENU BAR at top -->
+    <Menu DockPanel.Dock="Top">
+      <!-- game menu has a name so that it can be disarmed during AI turns -->
+      <MenuItem x:Name="GameMenu" Header="Game"> 
+        <MenuItem x:Name="NewGameMenuItem" Header="New Game" />
+        <MenuItem x:Name="SaveMenuItem" Header="Save Game" />
+        <MenuItem x:Name="LoadMenuItem" Header="Load Game" />
+        <MenuItem x:Name="ExitMenuItem" Header="Exit" />
+        <MenuItem x:Name="HighScoresMenuItem" Header="High Scores" />
+      </MenuItem>
+    </Menu>
+
+    <TextBlock x:Name="StatusText" DockPanel.Dock="Bottom" Margin="16,8" Foreground="DarkGreen" />
+
+    <!-- A Panel stacks its children on top of each other. We show one at a time. -->
+    <Panel>
+
+      <!-- START SCREEN -->
+      <StackPanel x:Name="StartPanel" Width="350" Spacing="10"
+        HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="New Game" FontSize="24" FontWeight="Bold" />
+
+        <TextBlock Text="Number of players:" />
+        <ComboBox x:Name="PlayerCountBox" SelectedIndex="0" HorizontalAlignment="Stretch">
+          <ComboBoxItem Content="Single player" />
+          <ComboBoxItem Content="2 players" />
+          <ComboBoxItem Content="3 players" />
+          <ComboBoxItem Content="4 players" />
+        </ComboBox>
+
+        <!-- One row per player: name + AI tick box. Rows 2-4 start hidden. -->
+        <StackPanel x:Name="PlayerRow1" Orientation="Horizontal" Spacing="8">
+          <TextBox x:Name="NameBox1" Text="Player 1" MaxLength="20" Width="240" />
+          <CheckBox x:Name="AiBox1" Content="AI" />
+        </StackPanel>
+        <StackPanel x:Name="PlayerRow2" Orientation="Horizontal" Spacing="8" IsVisible="False">
+          <TextBox x:Name="NameBox2" Text="Player 2" MaxLength="20" Width="240" />
+          <CheckBox x:Name="AiBox2" Content="AI" />
+        </StackPanel>
+        <StackPanel x:Name="PlayerRow3" Orientation="Horizontal" Spacing="8" IsVisible="False">
+          <TextBox x:Name="NameBox3" Text="Player 3" MaxLength="20" Width="240" />
+          <CheckBox x:Name="AiBox3" Content="AI" />
+        </StackPanel>
+        <StackPanel x:Name="PlayerRow4" Orientation="Horizontal" Spacing="8" IsVisible="False">
+          <TextBox x:Name="NameBox4" Text="Player 4" MaxLength="20" Width="240" />
+          <CheckBox x:Name="AiBox4" Content="AI" />
+        </StackPanel>
+
+        <TextBlock x:Name="StartErrorText" Foreground="Red" />
+        <Button x:Name="StartButton" Content="Start game" />
+      </StackPanel>
+
+      <!-- GAME SCREEN (hidden until a game starts) -->
+      <Grid x:Name="GamePanel" IsVisible="False" ColumnDefinitions="*,*" Margin="16">
+
+        <!-- Left column: turn info, dice, roll button -->
+        <StackPanel Grid.Column="0" Spacing="10">
+          <TextBlock x:Name="TurnText" FontSize="24" FontWeight="Bold" />
+          <TextBlock x:Name="RollsText" FontSize="18" />
+
+          <!-- Dice line -->
+          <TextBlock Text="Dice line (held dice)" FontWeight="Bold" />
+          <StackPanel x:Name="LinePanel" Orientation="Horizontal" Spacing="12" MinHeight="84" />
+
+          <!-- Dice table -->
+          <Border Background="ForestGreen" CornerRadius="12" Padding="16" MinHeight="140">
+            <StackPanel x:Name="TablePanel" Orientation="Horizontal" Spacing="12"
+              HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+
+          <Button x:Name="RollButton" Content="Roll dice" />
+        </StackPanel>
+
+        <!-- Right column: scorecard -->
+        <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="8" Margin="16,0,0,0">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Scorecard" FontSize="20" FontWeight="Bold" />
+            <Grid x:Name="ScoreGrid" ColumnDefinitions="*,100" />
+            <TextBlock x:Name="TotalText" FontSize="18" FontWeight="Bold" />
+          </StackPanel>
+        </Border>
+
+      </Grid>
+      <!-- RESULTS SCREEN (hidden until the game ends) -->
+      <StackPanel x:Name="ResultsPanel" IsVisible="False" Width="400" Spacing="12"
+        HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="Game Over" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" />
+        <TextBlock x:Name="WinnerText" FontSize="18" HorizontalAlignment="Center" />
+        <Grid x:Name="ResultsGrid" ColumnDefinitions="60,*,80" />
+        <Button x:Name="PlayAgainButton" Content="New Game" HorizontalAlignment="Center" />
+      </StackPanel>
+
+      <!-- HIGH SCORES SCREEN -->
+      <StackPanel x:Name="HighScoresPanel" IsVisible="False" Width="450" Spacing="10"
+        HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="High Scores" FontSize="28" FontWeight="Bold" />
+        <TextBlock Text="Top 5 overall" FontSize="18" FontWeight="Bold" />
+        <TextBlock x:Name="TopScoresText" />
+
+        <TextBlock Text="Top 5 for a player" FontSize="18" FontWeight="Bold" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <!-- watermark is for grey placeholder on search bar before user starts typing -->
+          <TextBox x:Name="SearchNameBox" Width="250" PlaceholderText="Player name" />
+          <Button x:Name="SearchButton" Content="Show" />
+        </StackPanel>
+        <TextBlock x:Name="PlayerScoresText" />
+
+        <Button x:Name="BackButton" Content="Back" />
+      </StackPanel>
+
+      <!-- EXIT PROMPT (covers everything when shown) -->
+      <!-- a panel draws its children in order so the last panel is drawn on top -->
+      <Border x:Name="ExitPanel" IsVisible="False" Background="#AA000000">
+        <Border Background="White" CornerRadius="8" Padding="20"
+          HorizontalAlignment="Center" VerticalAlignment="Center">
+          <StackPanel Spacing="12">
+            <TextBlock Text="Save the game before exiting?" FontSize="18" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="SaveAndExitButton" Content="Save and exit" />
+              <Button x:Name="ExitWithoutSavingButton" Content="Exit without saving" />
+              <Button x:Name="CancelExitButton" Content="Cancel" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Border>
+    </Panel>
+  </DockPanel>
+</Window>

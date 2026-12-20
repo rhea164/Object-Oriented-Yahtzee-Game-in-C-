@@ -1,0 +1,11 @@
+# Build output
+**/bin/
+**/obj/
+
+# IDE files
+.vs/
+*.user
+*.suo
+
+# Mac files
+.DS_Store
