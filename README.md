@@ -3,9 +3,16 @@
 A desktop Yahtzee game written in C# with .NET 10 and Avalonia UI. It supports single-player and hotseat multiplayer games with human or AI players, saving and resuming games, and an SQLite database of completed games with high scores.
  
 Developed as coursework for F20SC Industrial Programming at Heriot-Watt University.
-<p align="center">
-<img src="assets/game_screen.png" alt="Yahtzee game screen" width="600">
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="assets/game_screen.png" alt="Yahtzee game screen" width="600">
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><em>The game screen: dice, playing table, score card</em></td>
+  </tr>
+</table>
  
 ## Features
  
